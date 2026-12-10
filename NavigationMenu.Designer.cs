@@ -20,6 +20,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             lblTieuDe = new Label();
             lblPhuDe = new Label();
             lblHuongDan = new Label();
+            lblGhiChu = new Label();
             btnBai01 = new Button();
             btnBai02 = new Button();
             SuspendLayout();
@@ -57,6 +58,17 @@ namespace NT106.R14._1_Lab05_Nhom4
             lblHuongDan.Text = "Chọn một bài thực hành để mở form điều hướng.";
             lblHuongDan.TextAlign = ContentAlignment.MiddleCenter;
             //
+            // lblGhiChu
+            //
+            lblGhiChu.Font = new Font("Segoe UI", 9F);
+            lblGhiChu.ForeColor = Color.FromArgb(120, 120, 120);
+            lblGhiChu.Location = new Point(0, 468);
+            lblGhiChu.Name = "lblGhiChu";
+            lblGhiChu.Size = new Size(980, 40);
+            lblGhiChu.TabIndex = 8;
+            lblGhiChu.Text = "Lưu ý: cần bật xác minh 2 bước và tạo App Password trước khi đăng nhập Gmail.";
+            lblGhiChu.TextAlign = ContentAlignment.MiddleCenter;
+            //
             // btnBai01
             //
             btnBai01.BackColor = Color.FromArgb(51, 122, 183);
@@ -67,9 +79,9 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai01.FlatStyle = FlatStyle.Flat;
             btnBai01.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai01.ForeColor = Color.White;
-            btnBai01.Location = new Point(145, 220);
+            btnBai01.Location = new Point(205, 200);
             btnBai01.Name = "btnBai01";
-            btnBai01.Size = new Size(320, 120);
+            btnBai01.Size = new Size(270, 105);
             btnBai01.TabIndex = 3;
             btnBai01.Text = "Bài 01\nGửi Email qua SMTP";
             btnBai01.UseVisualStyleBackColor = false;
@@ -85,9 +97,9 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai02.FlatStyle = FlatStyle.Flat;
             btnBai02.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai02.ForeColor = Color.White;
-            btnBai02.Location = new Point(515, 220);
+            btnBai02.Location = new Point(505, 200);
             btnBai02.Name = "btnBai02";
-            btnBai02.Size = new Size(320, 120);
+            btnBai02.Size = new Size(270, 105);
             btnBai02.TabIndex = 4;
             btnBai02.Text = "Bài 02\nĐọc Email qua IMAP";
             btnBai02.UseVisualStyleBackColor = false;
@@ -102,6 +114,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             ClientSize = new Size(980, 540);
             Controls.Add(btnBai02);
             Controls.Add(btnBai01);
+            Controls.Add(lblGhiChu);
             Controls.Add(lblHuongDan);
             Controls.Add(lblPhuDe);
             Controls.Add(lblTieuDe);
@@ -118,6 +131,7 @@ namespace NT106.R14._1_Lab05_Nhom4
         private Label lblTieuDe;
         private Label lblPhuDe;
         private Label lblHuongDan;
+        private Label lblGhiChu;
         private Button btnBai01;
         private Button btnBai02;
     }
