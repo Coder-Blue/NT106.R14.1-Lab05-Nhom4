@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -10,17 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Lab05_Bai01\**\*.cs" />
-    <Compile Remove="Lab05_Bai02\**\*.cs" />
-    <EmbeddedResource Remove="Lab05_Bai01\**\*" />
-    <EmbeddedResource Remove="Lab05_Bai02\**\*" />
-    <None Remove="Lab05_Bai01\**\*" />
-    <None Remove="Lab05_Bai02\**\*" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="Lab05_Bai01\Lab05_Bai01.csproj" />
-    <ProjectReference Include="Lab05_Bai02\Lab05_Bai02.csproj" />
+    <PackageReference Include="MailKit" Version="5.0.0" />
   </ItemGroup>
 
 </Project>

@@ -5,34 +5,49 @@ namespace NT106.R14._1_Lab05_Nhom4;
 
 public partial class NavigationMenu : Form
 {
-    private Bai01Form? bai01Form;
-    private Bai02Form? bai02Form;
+    private Bai01Form? bai01Form = null;
+    private Bai02Form? bai02Form = null;
 
-    public NavigationMenu() => InitializeComponent();
+    public NavigationMenu()
+    {
+        InitializeComponent();
+    }
 
     private void btnBai01_Click(object sender, EventArgs e)
     {
-        if (bai01Form is null || bai01Form.IsDisposed)
+        if (bai01Form == null || bai01Form.IsDisposed)
         {
             bai01Form = new Bai01Form();
-            bai01Form.FormClosed += (_, _) => bai01Form = null;
+            bai01Form.FormClosed += Bai01Form_FormClosed;
             bai01Form.Show(this);
-            return;
         }
+        else
+        {
+            bai01Form.Activate();
+        }
+    }
 
-        bai01Form.Activate();
+    private void Bai01Form_FormClosed(object? sender, FormClosedEventArgs e)
+    {
+        bai01Form = null;
     }
 
     private void btnBai02_Click(object sender, EventArgs e)
     {
-        if (bai02Form is null || bai02Form.IsDisposed)
+        if (bai02Form == null || bai02Form.IsDisposed)
         {
             bai02Form = new Bai02Form();
-            bai02Form.FormClosed += (_, _) => bai02Form = null;
+            bai02Form.FormClosed += Bai02Form_FormClosed;
             bai02Form.Show(this);
-            return;
         }
+        else
+        {
+            bai02Form.Activate();
+        }
+    }
 
-        bai02Form.Activate();
+    private void Bai02Form_FormClosed(object? sender, FormClosedEventArgs e)
+    {
+        bai02Form = null;
     }
 }

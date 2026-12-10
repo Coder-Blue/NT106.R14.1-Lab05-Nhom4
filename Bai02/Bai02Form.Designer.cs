@@ -136,7 +136,6 @@ namespace NT106.R14._1_Lab05_Nhom4.Bai02
             numSoLuong.Size = new Size(126, 34);
             numSoLuong.TabIndex = 5;
             numSoLuong.Value = new decimal(new int[] { 36, 0, 0, 0 });
-            numSoLuong.ValueChanged += numSoLuong_ValueChanged;
             // 
             // lblSoLuong
             // 
