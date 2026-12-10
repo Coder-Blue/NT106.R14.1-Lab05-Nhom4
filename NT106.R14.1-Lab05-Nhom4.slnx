@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Lab05_Bai01/Lab05_Bai01.csproj" />
+  <Project Path="Lab05_Bai02/Lab05_Bai02.csproj" />
   <Project Path="NT106.R14.1-Lab05-Nhom4.csproj" />
 </Solution>
