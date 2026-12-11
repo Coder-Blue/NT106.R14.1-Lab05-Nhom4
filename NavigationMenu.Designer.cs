@@ -24,6 +24,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai01 = new Button();
             btnBai02 = new Button();
             btnBai04 = new Button();
+            btnBai05 = new Button();
             SuspendLayout();
             //
             // lblTieuDe
@@ -124,6 +125,24 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai04.UseVisualStyleBackColor = false;
             btnBai04.Click += btnBai04_Click;
             //
+            // btnBai05
+            //
+            btnBai05.BackColor = Color.FromArgb(51, 122, 183);
+            btnBai05.Cursor = Cursors.Hand;
+            btnBai05.FlatAppearance.BorderSize = 0;
+            btnBai05.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 96, 145);
+            btnBai05.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 138, 204);
+            btnBai05.FlatStyle = FlatStyle.Flat;
+            btnBai05.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnBai05.ForeColor = Color.White;
+            btnBai05.Location = new Point(505, 330);
+            btnBai05.Name = "btnBai05";
+            btnBai05.Size = new Size(270, 105);
+            btnBai05.TabIndex = 6;
+            btnBai05.Text = "Bài 05\nHôm nay ăn gì?";
+            btnBai05.UseVisualStyleBackColor = false;
+            btnBai05.Click += btnBai05_Click;
+            //
             // NavigationMenu
             //
             AcceptButton = btnBai01;
@@ -131,6 +150,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(980, 540);
+            Controls.Add(btnBai05);
             Controls.Add(btnBai04);
             Controls.Add(btnBai02);
             Controls.Add(btnBai01);
@@ -155,5 +175,6 @@ namespace NT106.R14._1_Lab05_Nhom4
         private Button btnBai01;
         private Button btnBai02;
         private Button btnBai04;
+        private Button btnBai05;
     }
 }
