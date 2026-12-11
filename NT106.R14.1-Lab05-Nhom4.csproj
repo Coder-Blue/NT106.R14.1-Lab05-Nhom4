@@ -13,4 +13,10 @@
     <PackageReference Include="MailKit" Version="5.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Bai04\hinh-anh\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

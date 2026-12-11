@@ -1,5 +1,6 @@
 using NT106.R14._1_Lab05_Nhom4.Bai01;
 using NT106.R14._1_Lab05_Nhom4.Bai02;
+using NT106.R14._1_Lab05_Nhom4.Bai04;
 
 namespace NT106.R14._1_Lab05_Nhom4;
 
@@ -7,6 +8,7 @@ public partial class NavigationMenu : Form
 {
     private Bai01Form? bai01Form = null;
     private Bai02Form? bai02Form = null;
+    private Bai04Form? bai04Form = null;
 
     public NavigationMenu()
     {
@@ -49,5 +51,24 @@ public partial class NavigationMenu : Form
     private void Bai02Form_FormClosed(object? sender, FormClosedEventArgs e)
     {
         bai02Form = null;
+    }
+
+    private void btnBai04_Click(object sender, EventArgs e)
+    {
+        if (bai04Form == null || bai04Form.IsDisposed)
+        {
+            bai04Form = new Bai04Form();
+            bai04Form.FormClosed += Bai04Form_FormClosed;
+            bai04Form.Show(this);
+        }
+        else
+        {
+            bai04Form.Activate();
+        }
+    }
+
+    private void Bai04Form_FormClosed(object? sender, FormClosedEventArgs e)
+    {
+        bai04Form = null;
     }
 }

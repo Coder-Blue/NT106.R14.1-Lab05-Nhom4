@@ -23,6 +23,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             lblGhiChu = new Label();
             btnBai01 = new Button();
             btnBai02 = new Button();
+            btnBai04 = new Button();
             SuspendLayout();
             //
             // lblTieuDe
@@ -105,6 +106,24 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai02.UseVisualStyleBackColor = false;
             btnBai02.Click += btnBai02_Click;
             //
+            // btnBai04
+            //
+            btnBai04.BackColor = Color.FromArgb(51, 122, 183);
+            btnBai04.Cursor = Cursors.Hand;
+            btnBai04.FlatAppearance.BorderSize = 0;
+            btnBai04.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 96, 145);
+            btnBai04.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 138, 204);
+            btnBai04.FlatStyle = FlatStyle.Flat;
+            btnBai04.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnBai04.ForeColor = Color.White;
+            btnBai04.Location = new Point(205, 330);
+            btnBai04.Name = "btnBai04";
+            btnBai04.Size = new Size(270, 105);
+            btnBai04.TabIndex = 5;
+            btnBai04.Text = "Bài 04\nQuản lý phòng vé";
+            btnBai04.UseVisualStyleBackColor = false;
+            btnBai04.Click += btnBai04_Click;
+            //
             // NavigationMenu
             //
             AcceptButton = btnBai01;
@@ -112,6 +131,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(980, 540);
+            Controls.Add(btnBai04);
             Controls.Add(btnBai02);
             Controls.Add(btnBai01);
             Controls.Add(lblGhiChu);
@@ -134,5 +154,6 @@ namespace NT106.R14._1_Lab05_Nhom4
         private Label lblGhiChu;
         private Button btnBai01;
         private Button btnBai02;
+        private Button btnBai04;
     }
 }
