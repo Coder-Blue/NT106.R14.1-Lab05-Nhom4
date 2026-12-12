@@ -23,8 +23,10 @@ namespace NT106.R14._1_Lab05_Nhom4
             lblGhiChu = new Label();
             btnBai01 = new Button();
             btnBai02 = new Button();
+            btnBai03 = new Button();
             btnBai04 = new Button();
             btnBai05 = new Button();
+            btnBai06 = new Button();
             SuspendLayout();
             //
             // lblTieuDe
@@ -81,7 +83,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai01.FlatStyle = FlatStyle.Flat;
             btnBai01.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai01.ForeColor = Color.White;
-            btnBai01.Location = new Point(205, 200);
+            btnBai01.Location = new Point(55, 190);
             btnBai01.Name = "btnBai01";
             btnBai01.Size = new Size(270, 105);
             btnBai01.TabIndex = 3;
@@ -99,7 +101,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai02.FlatStyle = FlatStyle.Flat;
             btnBai02.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai02.ForeColor = Color.White;
-            btnBai02.Location = new Point(505, 200);
+            btnBai02.Location = new Point(355, 190);
             btnBai02.Name = "btnBai02";
             btnBai02.Size = new Size(270, 105);
             btnBai02.TabIndex = 4;
@@ -117,7 +119,7 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai04.FlatStyle = FlatStyle.Flat;
             btnBai04.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai04.ForeColor = Color.White;
-            btnBai04.Location = new Point(205, 330);
+            btnBai04.Location = new Point(55, 320);
             btnBai04.Name = "btnBai04";
             btnBai04.Size = new Size(270, 105);
             btnBai04.TabIndex = 5;
@@ -135,13 +137,49 @@ namespace NT106.R14._1_Lab05_Nhom4
             btnBai05.FlatStyle = FlatStyle.Flat;
             btnBai05.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai05.ForeColor = Color.White;
-            btnBai05.Location = new Point(505, 330);
+            btnBai05.Location = new Point(355, 320);
             btnBai05.Name = "btnBai05";
             btnBai05.Size = new Size(270, 105);
             btnBai05.TabIndex = 6;
             btnBai05.Text = "Bài 05\nHôm nay ăn gì?";
             btnBai05.UseVisualStyleBackColor = false;
             btnBai05.Click += btnBai05_Click;
+            //
+            // btnBai03
+            //
+            btnBai03.BackColor = Color.FromArgb(51, 122, 183);
+            btnBai03.Cursor = Cursors.Hand;
+            btnBai03.FlatAppearance.BorderSize = 0;
+            btnBai03.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 96, 145);
+            btnBai03.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 138, 204);
+            btnBai03.FlatStyle = FlatStyle.Flat;
+            btnBai03.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnBai03.ForeColor = Color.White;
+            btnBai03.Location = new Point(655, 190);
+            btnBai03.Name = "btnBai03";
+            btnBai03.Size = new Size(270, 105);
+            btnBai03.TabIndex = 9;
+            btnBai03.Text = "Bài 03\nĐọc Email qua POP3";
+            btnBai03.UseVisualStyleBackColor = false;
+            btnBai03.Click += btnBai03_Click;
+            //
+            // btnBai06
+            //
+            btnBai06.BackColor = Color.FromArgb(51, 122, 183);
+            btnBai06.Cursor = Cursors.Hand;
+            btnBai06.FlatAppearance.BorderSize = 0;
+            btnBai06.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 96, 145);
+            btnBai06.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 138, 204);
+            btnBai06.FlatStyle = FlatStyle.Flat;
+            btnBai06.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnBai06.ForeColor = Color.White;
+            btnBai06.Location = new Point(655, 320);
+            btnBai06.Name = "btnBai06";
+            btnBai06.Size = new Size(270, 105);
+            btnBai06.TabIndex = 10;
+            btnBai06.Text = "Bài 06\nEmail Client";
+            btnBai06.UseVisualStyleBackColor = false;
+            btnBai06.Click += btnBai06_Click;
             //
             // NavigationMenu
             //
@@ -150,8 +188,10 @@ namespace NT106.R14._1_Lab05_Nhom4
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(980, 540);
+            Controls.Add(btnBai06);
             Controls.Add(btnBai05);
             Controls.Add(btnBai04);
+            Controls.Add(btnBai03);
             Controls.Add(btnBai02);
             Controls.Add(btnBai01);
             Controls.Add(lblGhiChu);
@@ -174,7 +214,9 @@ namespace NT106.R14._1_Lab05_Nhom4
         private Label lblGhiChu;
         private Button btnBai01;
         private Button btnBai02;
+        private Button btnBai03;
         private Button btnBai04;
         private Button btnBai05;
+        private Button btnBai06;
     }
 }
