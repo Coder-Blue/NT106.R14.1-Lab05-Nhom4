@@ -116,7 +116,6 @@ public class DichVuEmail : IDisposable
                 Envelope? thongTin = tomTat.Envelope;
 
                 ThongTinEmail email = new ThongTinEmail();
-                email.ViTri = tomTat.Index;
                 email.Uid = tomTat.UniqueId;
                 email.NguoiGui = DinhDangEmail.DiaChi(thongTin?.From);
                 email.TieuDe = DinhDangEmail.TieuDe(thongTin?.Subject);

@@ -163,7 +163,7 @@ public partial class Bai06Form : Form
         {
             ThongTinEmail email = danhSach[i];
 
-            ListViewItem dong = new ListViewItem(email.ViTri.ToString());
+            ListViewItem dong = new ListViewItem((i + 1).ToString());
             dong.SubItems.Add(email.NguoiGui);
             dong.SubItems.Add(email.TieuDe);
             dong.SubItems.Add(email.ThoiGian);
