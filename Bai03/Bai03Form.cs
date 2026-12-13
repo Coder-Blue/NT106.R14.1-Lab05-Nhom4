@@ -26,7 +26,6 @@ public partial class Bai03Form : Form
 
     private void rdoGiaoThuc_CheckedChanged(object sender, EventArgs e)
     {
-        // Sự kiện chạy cho cả nút bị bỏ chọn và nút được chọn, chỉ xử lý 1 lần
         RadioButton? nut = sender as RadioButton;
         if (nut != null && nut.Checked)
         {
@@ -94,8 +93,6 @@ public partial class Bai03Form : Form
             List<string[]> danhSach;
             if (dungPop3)
             {
-                // Gmail POP3 mặc định chỉ trả về những thư chưa từng tải bằng POP.
-                // Thêm tiền tố "recent:" để lấy lại thư của 30 ngày gần nhất.
                 string tenDangNhap = chkRecentMode.Checked ? "recent:" + email : email;
                 danhSach = await TaiBangPop3(tenDangNhap, matKhau, gioiHan);
             }
@@ -144,7 +141,6 @@ public partial class Bai03Form : Form
         }
         catch (TimeoutException ex)
         {
-            // MailKit báo hết thời gian chờ: thường là do mạng chặn cổng, không phải lỗi tài khoản
             string mayChu = dungPop3 ? POP3_HOST + ":" + POP3_PORT : IMAP_HOST + ":" + IMAP_PORT;
             lblTrangThai.Text = "Hết thời gian chờ máy chủ " + mayChu + ".";
             MessageBox.Show(
@@ -172,7 +168,6 @@ public partial class Bai03Form : Form
         }
     }
 
-    // ===================== POP3 =====================
 
     private async Task<List<string[]>> TaiBangPop3(string tenDangNhap, string matKhau, int gioiHan)
     {
@@ -189,10 +184,9 @@ public partial class Bai03Form : Form
             lblTrangThai.Text = "Đang đăng nhập Gmail (POP3)...";
             await client.AuthenticateAsync(tenDangNhap, matKhau);
 
-            // POP3 chỉ có 1 hộp thư, Count là tổng số thư (index 0 là thư cũ nhất)
             int tongSo = client.Count;
             lblTotal.Text = "Total: " + tongSo;
-            lblRecent.Text = "Recent: N/A"; // POP3 không có khái niệm Recent như IMAP
+            lblRecent.Text = "Recent: N/A";
 
             int batDau = tongSo - gioiHan;
             if (batDau < 0)
@@ -206,11 +200,9 @@ public partial class Bai03Form : Form
                 return danhSach;
             }
 
-            // Lệnh TOP: chỉ tải phần header của thư, không tải nội dung và file đính kèm
             lblTrangThai.Text = "Đang tải header của " + soCanTai + " email...";
             IList<HeaderList> dsHeader = await client.GetMessageHeadersAsync(batDau, soCanTai);
 
-            // Duyệt ngược để thư mới nhất nằm trên cùng
             for (int i = dsHeader.Count - 1; i >= 0; i--)
             {
                 danhSach.Add(TaoDongTuHeader(dsHeader[i]));
@@ -226,7 +218,6 @@ public partial class Bai03Form : Form
 
     private static string[] TaoDongTuHeader(HeaderList dsHeader)
     {
-        // Header.Value đã được giải mã sẵn (=?UTF-8?B?...?= -> tiếng Việt)
         string tieuDe = DinhDangEmail.TieuDe(dsHeader[HeaderId.Subject]);
 
         string nguoiGui = "(Không rõ)";
@@ -245,7 +236,6 @@ public partial class Bai03Form : Form
         return new string[] { tieuDe, nguoiGui, thoiGian };
     }
 
-    // ===================== IMAP (giống Bài 02) =====================
 
     private async Task<List<string[]>> TaiBangImap(string email, string matKhau, int gioiHan)
     {
@@ -280,7 +270,6 @@ public partial class Bai03Form : Form
                 return danhSach;
             }
 
-            // Fetch Envelope chỉ lấy From/Subject/Date nên nhanh hơn GetMessage từng thư
             lblTrangThai.Text = "Đang tải danh sách email...";
             IList<IMessageSummary> dsTomTat = await inbox.FetchAsync(batDau, tongSo - 1, MessageSummaryItems.Envelope);
 
@@ -303,7 +292,6 @@ public partial class Bai03Form : Form
         }
     }
 
-    // ===================== Tiện ích =====================
 
     private static async Task NgatKetNoi(MailService client)
     {

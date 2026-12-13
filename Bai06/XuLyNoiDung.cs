@@ -6,8 +6,6 @@ namespace NT106.R14._1_Lab05_Nhom4.Bai06;
 
 public static class XuLyNoiDung
 {
-    // Lấy nội dung để hiển thị trong WebBrowser: ưu tiên phần HTML,
-    // nếu email chỉ có chữ thường thì bọc vào thẻ <pre>
     public static string LayHtmlHienThi(MimeMessage thu)
     {
         if (string.IsNullOrEmpty(thu.HtmlBody) == false)
@@ -23,7 +21,6 @@ public static class XuLyNoiDung
                "</pre></body></html>";
     }
 
-    // Lấy nội dung dạng chữ thường (dùng để trích dẫn khi Reply)
     public static string LayVanBan(MimeMessage thu)
     {
         if (string.IsNullOrEmpty(thu.TextBody) == false)
@@ -47,7 +44,7 @@ public static class XuLyNoiDung
     {
         if (tepDinhKem is MessagePart)
         {
-            return "email-dinh-kem.eml"; // thư được chuyển tiếp dưới dạng tệp đính kèm
+            return "email-dinh-kem.eml";
         }
 
         string? ten = tepDinhKem.ContentDisposition?.FileName;
@@ -64,7 +61,6 @@ public static class XuLyNoiDung
         return ten;
     }
 
-    // Ghi tệp đính kèm ra đĩa (giải mã base64 / quoted-printable về dữ liệu gốc)
     public static void LuuTepDinhKem(MimeEntity tepDinhKem, string duongDan)
     {
         using FileStream luong = File.Create(duongDan);

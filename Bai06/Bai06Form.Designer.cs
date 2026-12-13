@@ -370,6 +370,7 @@ namespace NT106.R14._1_Lab05_Nhom4.Bai06
             //
             // Bai06Form
             //
+            AcceptButton = btnDangNhap;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;

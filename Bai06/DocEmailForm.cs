@@ -33,13 +33,11 @@ public partial class DocEmailForm : Form
         lblToGiaTri.Text = nguoiNhan;
         lblDateGiaTri.Text = DinhDangEmail.ThoiGian(thu.Date);
 
-        // Đưa nội dung HTML vào WebBrowser để hiển thị giống Gmail/Outlook
         webNoiDung.DocumentText = XuLyNoiDung.LayHtmlHienThi(thu);
 
         HienThiTepDinhKem();
     }
 
-    // ===================== Tệp đính kèm =====================
 
     private void HienThiTepDinhKem()
     {
@@ -57,7 +55,6 @@ public partial class DocEmailForm : Form
             flpTepDinhKem.Controls.Add(link);
         }
 
-        // Không có tệp đính kèm thì ẩn thanh đính kèm
         pnlTepDinhKem.Visible = flpTepDinhKem.Controls.Count > 0;
     }
 
@@ -91,11 +88,10 @@ public partial class DocEmailForm : Form
         }
     }
 
-    // ===================== Reply =====================
 
     private void btnTraLoi_Click(object sender, EventArgs e)
     {
-        if (dichVu.DaDangNhap == false)
+        if (dichVu.DaDangNhap() == false)
         {
             MessageBox.Show(this, "Bạn đã đăng xuất, hãy đăng nhập lại để trả lời email.", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -106,21 +102,23 @@ public partial class DocEmailForm : Form
         formSoan.ShowDialog(this);
     }
 
-    // ===================== Link trong nội dung =====================
 
     private void webNoiDung_Navigating(object sender, WebBrowserNavigatingEventArgs e)
     {
-        // Lần gán DocumentText đầu tiên sẽ điều hướng tới "about:blank" nên cho qua.
-        // Link http/https/mailto người dùng bấm thì mở bằng trình duyệt mặc định.
         if (e.Url == null)
         {
             return;
         }
 
         string scheme = e.Url.Scheme;
+        if (scheme == "about")
+        {
+            return;
+        }
+
+        e.Cancel = true;
         if (scheme == Uri.UriSchemeHttp || scheme == Uri.UriSchemeHttps || scheme == Uri.UriSchemeMailto)
         {
-            e.Cancel = true;
             ProcessStartInfo thongTin = new ProcessStartInfo(e.Url.ToString());
             thongTin.UseShellExecute = true;
             Process.Start(thongTin);

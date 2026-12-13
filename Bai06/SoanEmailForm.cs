@@ -6,10 +6,9 @@ using NT106.R14._1_Lab05_Nhom4.Common;
 
 namespace NT106.R14._1_Lab05_Nhom4.Bai06;
 
-// Dùng chung cho "Gửi mail" (thuGoc = null) và "Reply" (thuGoc = email đang trả lời)
 public partial class SoanEmailForm : Form
 {
-    private const long GIOI_HAN_DINH_KEM = 25L * 1024 * 1024; // Gmail giới hạn 25 MB
+    private const long GIOI_HAN_DINH_KEM = 25L * 1024 * 1024;
 
     private readonly DichVuEmail dichVu;
     private readonly MimeMessage? thuGoc;
@@ -29,14 +28,12 @@ public partial class SoanEmailForm : Form
         }
     }
 
-    // ===================== Reply =====================
 
     private void ChuanBiTraLoi(MimeMessage thu)
     {
         Text = "Reply";
         lblTieuDe.Text = "TRẢ LỜI EMAIL";
 
-        // Ưu tiên header Reply-To, nếu không có thì trả lời về người gửi (From)
         InternetAddressList dsTraLoi = thu.ReplyTo.Count > 0 ? thu.ReplyTo : thu.From;
         List<string> dsDiaChi = new List<string>();
         foreach (MailboxAddress hopThu in dsTraLoi.Mailboxes)
@@ -55,7 +52,6 @@ public partial class SoanEmailForm : Form
             txtSubject.Text = "Re: " + tieuDe;
         }
 
-        // Trích dẫn nội dung thư cũ, mỗi dòng bắt đầu bằng "> "
         StringBuilder trichDan = new StringBuilder();
         trichDan.AppendLine();
         trichDan.AppendLine();
@@ -68,10 +64,9 @@ public partial class SoanEmailForm : Form
 
         txtBody.Text = trichDan.ToString();
         ActiveControl = txtBody;
-        txtBody.SelectionStart = 0; // con trỏ ở đầu để gõ nội dung trả lời
+        txtBody.SelectionStart = 0;
     }
 
-    // ===================== Tệp đính kèm =====================
 
     private void btnBrowse_Click(object sender, EventArgs e)
     {
@@ -108,7 +103,6 @@ public partial class SoanEmailForm : Form
         lstTepDinhKem.Items.RemoveAt(viTri);
     }
 
-    // ===================== Gửi =====================
 
     private async void btnSend_Click(object sender, EventArgs e)
     {
@@ -133,6 +127,7 @@ public partial class SoanEmailForm : Form
         btnSend.Enabled = false;
         UseWaitCursor = true;
         lblTrangThai.Text = "Đang gửi email qua " + dichVu.SmtpHost + ":" + dichVu.SmtpPort + "...";
+        bool guiThanhCong = false;
 
         try
         {
@@ -142,8 +137,7 @@ public partial class SoanEmailForm : Form
             lblTrangThai.Text = "Đã gửi email lúc " + DateTime.Now.ToString("HH:mm:ss") + ".";
             MessageBox.Show(this, "Gửi email thành công!", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
-            dangGui = false;
-            DialogResult = DialogResult.OK; // đóng form (form được mở bằng ShowDialog)
+            guiThanhCong = true;
         }
         catch (AuthenticationException ex)
         {
@@ -166,8 +160,16 @@ public partial class SoanEmailForm : Form
         finally
         {
             dangGui = false;
-            btnSend.Enabled = true;
-            UseWaitCursor = false;
+            if (IsDisposed == false)
+            {
+                btnSend.Enabled = true;
+                UseWaitCursor = false;
+            }
+        }
+
+        if (guiThanhCong)
+        {
+            DialogResult = DialogResult.OK;
         }
     }
 
@@ -175,7 +177,6 @@ public partial class SoanEmailForm : Form
     {
         dsNguoiNhan = new InternetAddressList();
 
-        // Cho phép nhập nhiều người nhận, cách nhau bằng dấu phẩy hoặc chấm phẩy
         string[] dsChuoi = txtTo.Text.Split(new char[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
         foreach (string chuoi in dsChuoi)
         {
@@ -229,7 +230,6 @@ public partial class SoanEmailForm : Form
         thu.To.AddRange(dsNguoiNhan);
         thu.Subject = txtSubject.Text.Trim();
 
-        // Header giúp Gmail/Outlook gom thư trả lời vào cùng 1 cuộc hội thoại
         if (thuGoc != null && string.IsNullOrEmpty(thuGoc.MessageId) == false)
         {
             thu.InReplyTo = thuGoc.MessageId;
@@ -240,7 +240,6 @@ public partial class SoanEmailForm : Form
             thu.References.Add(thuGoc.MessageId);
         }
 
-        // BodyBuilder tạo nội dung multipart: phần nội dung + các tệp đính kèm
         BodyBuilder builder = new BodyBuilder();
         if (chkHtml.Checked)
         {
@@ -253,7 +252,7 @@ public partial class SoanEmailForm : Form
 
         foreach (string duongDan in dsDuongDanTep)
         {
-            builder.Attachments.Add(duongDan); // tự đoán Content-Type và mã hoá base64
+            builder.Attachments.Add(duongDan);
         }
 
         thu.Body = builder.ToMessageBody();

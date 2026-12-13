@@ -8,7 +8,7 @@ namespace NT106.R14._1_Lab05_Nhom4.Bai06;
 public partial class Bai06Form : Form
 {
     private readonly DichVuEmail dichVu = new DichVuEmail();
-    private Font? fontChuaDoc = null; // thư chưa đọc in đậm giống Gmail
+    private Font? fontChuaDoc = null;
     private bool dangXuLy = false;
 
     public Bai06Form()
@@ -17,7 +17,6 @@ public partial class Bai06Form : Form
         CapNhatGiaoDien(false);
     }
 
-    // ===================== Đăng nhập =====================
 
     private async void btnDangNhap_Click(object sender, EventArgs e)
     {
@@ -52,9 +51,6 @@ public partial class Bai06Form : Form
         {
             await dichVu.DangNhap(taiKhoan, matKhau, imapHost, (int)numImapPort.Value,
                 smtpHost, (int)numSmtpPort.Value);
-
-            CapNhatGiaoDien(true);
-            await TaiDanhSachEmail();
         }
         catch (AuthenticationException ex)
         {
@@ -65,6 +61,7 @@ public partial class Bai06Form : Form
                 "Lỗi đăng nhập",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
+            return;
         }
         catch (SocketException ex)
         {
@@ -75,11 +72,30 @@ public partial class Bai06Form : Form
                 "Lỗi kết nối",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
+            return;
         }
         catch (Exception ex)
         {
             lblTrangThai.Text = "Đăng nhập thất bại.";
             MessageBox.Show(this, "Có lỗi khi đăng nhập.\n\n" + ex.Message, "Lỗi",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+        finally
+        {
+            DatTrangThaiXuLy(false, null);
+        }
+
+        CapNhatGiaoDien(true);
+        DatTrangThaiXuLy(true, "Đang tải danh sách email...");
+        try
+        {
+            await TaiDanhSachEmail();
+        }
+        catch (Exception ex)
+        {
+            lblTrangThai.Text = "Đăng nhập thành công nhưng không tải được danh sách email.";
+            MessageBox.Show(this, "Không tải được danh sách email.\n\n" + ex.Message, "Lỗi",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
@@ -88,7 +104,6 @@ public partial class Bai06Form : Form
         }
     }
 
-    // ===================== Đăng xuất =====================
 
     private async void btnDangXuat_Click(object sender, EventArgs e)
     {
@@ -99,7 +114,6 @@ public partial class Bai06Form : Form
         }
         catch (Exception ex)
         {
-            // Lỗi khi đăng xuất (mất mạng...) thì vẫn đưa về trạng thái chưa đăng nhập
             MessageBox.Show(this, "Có lỗi khi đăng xuất.\n\n" + ex.Message, "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -112,7 +126,6 @@ public partial class Bai06Form : Form
         }
     }
 
-    // ===================== Duyệt mail =====================
 
     private async void btnRefresh_Click(object sender, EventArgs e)
     {
@@ -154,7 +167,7 @@ public partial class Bai06Form : Form
             dong.SubItems.Add(email.NguoiGui);
             dong.SubItems.Add(email.TieuDe);
             dong.SubItems.Add(email.ThoiGian);
-            dong.Tag = email; // lưu lại để biết UID khi double-click
+            dong.Tag = email;
 
             if (email.DaDoc == false)
             {
@@ -171,11 +184,9 @@ public partial class Bai06Form : Form
                             DateTime.Now.ToString("HH:mm:ss") + ".";
     }
 
-    // ===================== Đọc mail cụ thể =====================
 
     private async void lvEmail_ItemActivate(object sender, EventArgs e)
     {
-        // ItemActivate xảy ra khi double-click (hoặc nhấn Enter) vào 1 dòng
         if (dangXuLy || lvEmail.SelectedItems.Count == 0)
         {
             return;
@@ -193,7 +204,7 @@ public partial class Bai06Form : Form
         {
             MimeMessage thu = await dichVu.LayEmail(email.Uid);
             email.DaDoc = true;
-            dong.Font = lvEmail.Font; // đã đọc thì bỏ in đậm
+            dong.Font = lvEmail.Font;
             lblTrangThai.Text = "Đã mở: " + email.TieuDe;
 
             DocEmailForm formDoc = new DocEmailForm(dichVu, thu);
@@ -211,7 +222,6 @@ public partial class Bai06Form : Form
         }
     }
 
-    // ===================== Gửi mail =====================
 
     private void btnGuiMail_Click(object sender, EventArgs e)
     {
@@ -219,9 +229,7 @@ public partial class Bai06Form : Form
         formSoan.ShowDialog(this);
     }
 
-    // ===================== Trạng thái giao diện =====================
 
-    // Chưa đăng nhập: giống Hình 1 trong đề. Đã đăng nhập: giống Hình 2.
     private void CapNhatGiaoDien(bool daDangNhap)
     {
         txtTaiKhoan.ReadOnly = daDangNhap;
